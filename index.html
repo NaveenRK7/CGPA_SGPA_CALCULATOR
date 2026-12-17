@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple CGPA and SGPA calculator for students.">
+  <title>CGPA &amp; SGPA Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <p class="eyebrow">STUDENT TOOL</p>
+      <h1>CGPA &amp; SGPA Calculator</h1>
+      <p class="subtitle">Calculate your semester GPA and overall CGPA easily.</p>
+    </header>
+
+    <section class="card" aria-labelledby="sgpa-heading">
+      <div class="section-heading">
+        <div>
+          <p class="step">01</p>
+          <h2 id="sgpa-heading">SGPA Calculator</h2>
+        </div>
+        <p class="helper">Add each subject's Mark and Credit .</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Subject</th><th scope="col">Marks</th><th scope="col">Credits</th><th scope="col">Grade point</th><th scope="col"><span class="sr-only">Remove subject</span></th></tr>
+          </thead>
+          <tbody id="subjectRows">
+            <tr>
+              <td><input type="text" class="subject-name" placeholder="e.g. Mathematics" aria-label="Subject 1 name"></td>
+              <td><input type="number" class="marks" min="0" max="100" step="1" placeholder="80" aria-label="Subject 1 marks"></td>
+              <td><input type="number" class="credit" min="0.5" max="10" step="0.5" placeholder="4" aria-label="Subject 1 credits"></td>
+              <td><input type="number" class="grade" placeholder="9.8" readonly></td>
+              <td><button type="button" class="remove-row" aria-label="Remove subject" disabled>&times;</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="button-row">
+        <button type="button" class="button button-secondary" id="addSubject">+ Add subject</button>
+        <button type="button" class="button button-primary" id="calculateSgpa">Calculate SGPA</button>
+      </div>
+      <p class="error" id="sgpaError" role="alert"></p>
+      <div class="result" id="sgpaResult" aria-live="polite" hidden>
+        <span>Your SGPA</span>
+        <strong id="sgpaValue">0.00</strong>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="cgpa-heading">
+      <div class="section-heading">
+        <div>
+          <p class="step">02</p>
+          <h2 id="cgpa-heading">CGPA Calculator</h2>
+        </div>
+        <p class="helper">Enter the SGPA and total credits for each semester.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Semester</th><th scope="col">SGPA</th><th scope="col">Total credits</th><th scope="col"><span class="sr-only">Remove semester</span></th></tr>
+          </thead>
+          <tbody id="semesterRows">
+            <tr>
+              <td class="semester-label">Semester 1</td>
+              <td><input type="number" class="semester-sgpa" min="0" max="10" step="0.01" placeholder="8.5" aria-label="Semester 1 SGPA"></td>
+              <td><input type="number" class="semester-credit" min="0.5" max="300" step="0.5" placeholder="24" aria-label="Semester 1 total credits"></td>
+              <td><button type="button" class="remove-row" aria-label="Remove semester" disabled>&times;</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="button-row">
+        <button type="button" class="button button-secondary" id="addSemester">+ Add semester</button>
+        <button type="button" class="button button-primary" id="calculateCgpa">Calculate CGPA</button>
+      </div>
+      <p class="error" id="cgpaError" role="alert"></p>
+      <div class="result" id="cgpaResult" aria-live="polite" hidden>
+        <span>Your overall CGPA</span>
+        <strong id="cgpaValue">0.00</strong>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
