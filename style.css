@@ -22,7 +22,7 @@ body {
 
 .container {
   width: min(920px, calc(100% - 32px));
-  margin: 48px auto;
+  margin: 48px Zauto;
 }
 
 .page-header { margin-bottom: 28px; }
@@ -138,10 +138,24 @@ footer p { margin: 4px 0; }
 }
 
 @media (max-width: 620px) {
-  .container { margin: 28px auto; }
-  .card { padding: 18px 14px; }
+  .container {
+     width:calc(100%-20px);
+     margin: 20px auto; }
+  .card { padding: 16px 10px; }
+   h1{font-size: 1.7rem;}
   .section-heading { display: block; }
   .helper { text-align: left; margin-top: 8px; }
+  .table-wrap{
+    width: 100%;
+    overflow-x: auto;
+    }
+    table{
+      min-width: 540px;
+    }
+    td input{
+      min-width: 75px;
+      padding: 9px 7px;
+    }
   .button-row { flex-direction: column; }
   .button { width: 100%; }
 }
